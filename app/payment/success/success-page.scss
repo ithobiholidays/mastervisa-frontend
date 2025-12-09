@@ -1,0 +1,138 @@
+/* frontend/app/payment/success/success-page.scss */
+
+$status-padding: 5rem 1rem;
+
+.status-message {
+  text-align: center;
+  padding: $status-padding;
+  font-size: 1.2rem;
+
+  &.error {
+    color: #ef4444;
+  }
+}
+
+.success-container {
+  max-width: 650px;
+  margin: 3rem auto;
+  padding: 120px 2rem 5rem 2rem;
+  text-align: center;
+  font-family: sans-serif;
+  color: #111827;
+
+  .icon-success {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background-color: #10b981;
+    color: white;
+    font-size: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1.8rem;
+
+    @media (max-width: 500px) {
+      width: 70px;
+      height: 70px;
+      font-size: 2.4rem;
+    }
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+
+    @media (max-width: 500px) {
+      font-size: 1.85rem;
+    }
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: #4b5563;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+
+    @media (max-width: 500px) {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  .order-summary {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    margin-bottom: 2.2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    text-align: left;
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.9rem;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+
+      @media (max-width: 450px) {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      span:first-child {
+        color: #6b7280;
+      }
+
+      span:last-child {
+        font-weight: 500;
+      }
+
+      &.total span {
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: #111827;
+      }
+    }
+  }
+
+  .next-step {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #4b5563;
+    margin-bottom: 2.8rem;
+
+    @media (max-width: 500px) {
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  .back-to-home {
+    border-radius: 32px;
+    display: inline-block;
+    background-color: var(--col-purple-1);
+    color: white;
+    padding: 1rem 2.8rem;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: 0.25s;
+
+    &:hover {
+      background-color: var(--col-purple-1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+   }
+}

@@ -1,0 +1,41 @@
+#hero-service-section {
+  height: 700px;
+  background-image: url("/images/hero-service-section-bg.png");
+  position: relative;
+  z-index: 1;
+  // background-position: center;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  @media (max-width: 500) {
+    background-position: center;
+  }
+  .container {
+    height: 100%;
+    .hero-service-ctn {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 120px;
+      h2 {
+        width: 60%;
+        text-align: center;
+        color: white;
+        font-weight: 600;
+        @media (max-width: 500px) {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

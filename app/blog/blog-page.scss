@@ -1,0 +1,182 @@
+/* ==========================================================================
+   1. HERO SECTION (Sama persis Gambar 3)
+   ========================================================================== */
+#blog-hero-section {
+  height: 700px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  // Gambar background statis (bisa diganti URL-nya)
+  background-image: url("/images/blog-page-hero.png"); // Pastikan ada gambar ini atau ganti URL
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  padding-top: 120px; // Agar tidak ketabrak navbar
+
+  // Overlay Gelap
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1));
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+ 
+    h2 {
+      font-weight: 600;
+      text-transform: uppercase;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+  }
+}
+
+/* ==========================================================================
+   2. BLOG LIST SECTION
+   ========================================================================== */
+#blog-list-section {
+  background-color: #fff; // Background putih bersih (seperti gambar 1)
+  // Menu Kategori di atas grid
+  .blog-categories-menu {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+
+    button {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--col-purple-1);
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      transition: all 0.2s;
+
+      &:hover {
+        color: #000;
+      }
+
+      &.active {
+        background-color: #fce7f3; // Pink muda (seperti gambar 2)
+        color: #db2777; // Pink tua
+        border-radius: 50px;
+      }
+    }
+  }
+
+  // Grid Kartu Blog (3 Kolom)
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+
+    @media (max-width: 900px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Desain Kartu Blog (Gambar 2)
+  .blog-card {
+    background: #fff;
+    border-radius: 12px; // Sudut melengkung
+    overflow: hidden; // Agar gambar tidak keluar radius
+    // Shadow halus
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    border: 1px solid #f3f4f6;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 220px;
+      position: relative;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+
+      h3 {
+        color: #1a202c;
+        margin: 0 0 0.75rem;
+        font-size: 1.2rem;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .excerpt {
+        font-size: 0.95rem;
+        color: #6b7280; // Abu-abu
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+
+      .read-more-link {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--col-blue-1); // Biru
+        text-decoration: none;
+        margin-top: auto; // Dorong ke bawah
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  // Pagination (Angka bulat di bawah)
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 4rem;
+
+    button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      background: white;
+      color: #666;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+
+      &:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+      }
+
+      &.active {
+        background-color: #fff;
+        border-color: #db2777; // Pink border
+        color: #db2777;
+        font-weight: 700;
+      }
+    }
+  }
+}

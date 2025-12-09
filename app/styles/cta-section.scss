@@ -1,0 +1,81 @@
+#cta-section {
+  background-image: url("/images/cta-bg.png");
+  background-size: cover; // Tambahan biar gambar full & rapi
+  background-position: center; // Tambahan biar center
+  height: 500px;
+  position: relative;
+  z-index: 1;
+
+  // 1. Overlay Gelap (Diubah z-index jadi -2 agar ada di paling belakang)
+  &::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -2; // Mundurkan layer ini
+  }
+
+  // 2. NEW: Efek Blur/Pudar Putih di Atas
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px; // Atur seberapa jauh efek blurnya turun ke bawah
+
+    // Gradasi dari Putih (atas) ke Transparan (bawah)
+    background: linear-gradient(
+      to bottom,
+      #ffffff 10%,
+      rgba(255, 255, 255, 0) 100%
+    );
+
+    z-index: -1; // Di atas overlay gelap, tapi di belakang teks/konten
+    pointer-events: none; // Supaya tidak menghalangi klik
+  }
+
+  .container {
+    height: 100%;
+    position: relative; // Pastikan container ada context-nya
+    z-index: 2; // Pastikan teks selalu di atas efek blur
+
+    .cta-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      gap: 2rem;
+
+      .cta-title {
+        width: 60%;
+        text-align: center;
+        @media (max-width: 768px) {
+          width: 100%;
+        }
+      }
+      .buttons-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        @media (max-width: 425px) {
+          flex-direction: column;
+        }
+        .cta-btn {
+          border: 2px solid white;
+          color: white;
+          &.solid-btn {
+            background-color: white;
+            color: var(--col-purple-1);
+          }
+        }
+      }
+    }
+  }
+}
