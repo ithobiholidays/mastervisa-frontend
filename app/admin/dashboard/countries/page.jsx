@@ -1,7 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import "./styles/countries.scss";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 // ICON BACK
@@ -10,6 +12,12 @@ import { IoArrowBack } from "react-icons/io5";
 // ICON ADD
 import { IoMdAdd } from "react-icons/io";
 
+// Load TinyMCE Editor
+const Editor = dynamic(
+  () => import("@tinymce/tinymce-react").then((m) => m.Editor),
+  { ssr: false }
+);
+
 // State awal untuk Negara
 const initialCountryState = {
   id: null,
@@ -17,7 +25,7 @@ const initialCountryState = {
   slug: "",
   description: "",
   featuredImage: "",
-  requirementFile: "", // ?? FIELD BARU
+  requirementFile: "",
 };
 
 const initialPackageState = {
@@ -57,8 +65,11 @@ export default function ManageCountriesPage() {
 
   // State File Upload
   const [imageFile, setImageFile] = useState(null);
-  const [docFile, setDocFile] = useState(null); // ?? State Dokumen
+  const [docFile, setDocFile] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
+
+  // TinyMCE Editor Reference
+  const editorRef = useRef(null);
 
   const [isPackageListModalOpen, setIsPackageListModalOpen] = useState(false);
   const [selectedCountryForPackages, setSelectedCountryForPackages] =
@@ -89,14 +100,14 @@ export default function ManageCountriesPage() {
 
   const handleOpenCountryModal = (country = null) => {
     setImageFile(null);
-    setDocFile(null); // ?? Reset Dokumen
+    setDocFile(null);
 
     if (country) {
       setIsEditingCountry(true);
       setCurrentCountry({
         ...country,
         slug: country.slug || createSlug(country.name),
-        requirementFile: country.requirementFile || "", // Pastikan ada
+        requirementFile: country.requirementFile || "",
       });
     } else {
       setIsEditingCountry(false);
@@ -105,7 +116,13 @@ export default function ManageCountriesPage() {
     setIsCountryModalOpen(true);
   };
 
-  const handleCloseCountryModal = () => setIsCountryModalOpen(false);
+  const handleCloseCountryModal = () => {
+    setIsCountryModalOpen(false);
+    // Reset editor ref saat modal close
+    if (editorRef.current) {
+      editorRef.current = null;
+    }
+  };
 
   const handleCountryInputChange = (e) => {
     const { name, value } = e.target;
@@ -126,7 +143,13 @@ export default function ManageCountriesPage() {
 
   const handleSaveCountry = async () => {
     let imageUrl = currentCountry.featuredImage;
-    let docUrl = currentCountry.requirementFile; // ?? Ambil URL lama
+    let docUrl = currentCountry.requirementFile;
+
+    // Get description dari TinyMCE Editor
+    let description = currentCountry.description;
+    if (editorRef.current) {
+      description = editorRef.current.getContent();
+    }
 
     setIsUploading(true);
 
@@ -149,7 +172,7 @@ export default function ManageCountriesPage() {
         imageUrl = uploadData.url;
       }
 
-      // 2. ?? UPLOAD DOKUMEN (Jika Ada)
+      // 2. UPLOAD DOKUMEN (Jika Ada)
       if (docFile) {
         const docFormData = new FormData();
         docFormData.append("file", docFile);
@@ -170,8 +193,9 @@ export default function ManageCountriesPage() {
       // 3. SIMPAN DATA NEGARA
       const countryData = {
         ...currentCountry,
+        description: description, // Ambil dari TinyMCE
         featuredImage: imageUrl,
-        requirementFile: docUrl, // ?? Simpan URL Dokumen
+        requirementFile: docUrl,
       };
 
       const method = isEditingCountry ? "PUT" : "POST";
@@ -210,7 +234,7 @@ export default function ManageCountriesPage() {
     }
   };
 
-  // ... (Sisa fungsi Package Manager sama persis, saya singkat agar tidak kepanjangan)
+  // Package Manager Functions (sama seperti sebelumnya)
   const handleOpenPackageManager = async (country) => {
     setSelectedCountryForPackages(country);
     setIsPackageListModalOpen(true);
@@ -226,7 +250,9 @@ export default function ManageCountriesPage() {
       setIsLoadingPackages(false);
     }
   };
+
   const handleClosePackageManager = () => setIsPackageListModalOpen(false);
+
   const handleOpenPackageForm = (pkg = null) => {
     if (pkg) {
       setIsEditingPackage(true);
@@ -240,11 +266,14 @@ export default function ManageCountriesPage() {
     }
     setIsPackageFormModalOpen(true);
   };
+
   const handleClosePackageForm = () => setIsPackageFormModalOpen(false);
+
   const handlePackageInputChange = (e) => {
     const { name, value } = e.target;
     setCurrentPackage({ ...currentPackage, [name]: value });
   };
+
   const handleSavePackage = async () => {
     if (!currentPackage.title) return alert("Title required");
     let packageData = { ...currentPackage };
@@ -275,6 +304,7 @@ export default function ManageCountriesPage() {
       alert(`Error: ${err.message}`);
     }
   };
+
   const handleDeletePackage = async (id) => {
     if (confirm("Delete package?")) {
       await fetch(`${API_URL}/api/packages/${id}`, { method: "DELETE" });
@@ -323,8 +353,6 @@ export default function ManageCountriesPage() {
               </td>
               <td data-label="Name">{country.name}</td>
               <td data-label="Slug">{country.slug}</td>
-
-              {/* ?? Kolom Document */}
               <td data-label="Doc">
                 {country.requirementFile ? (
                   <a
@@ -342,7 +370,6 @@ export default function ManageCountriesPage() {
                   <span style={{ color: "#999", fontSize: "0.8rem" }}>-</span>
                 )}
               </td>
-
               <td data-label="Actions" className="actions">
                 <button
                   className="btn-edit"
@@ -368,11 +395,12 @@ export default function ManageCountriesPage() {
         </tbody>
       </table>
 
-      {/* MODAL 1: FORM CRUD NEGARA */}
+      {/* MODAL 1: FORM CRUD NEGARA DENGAN TINYMCE */}
       {isCountryModalOpen && (
         <div className="modal-overlay" onClick={handleCloseCountryModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content large" onClick={(e) => e.stopPropagation()}>
             <h2>{isEditingCountry ? "Edit Country" : "Add New Country"}</h2>
+            
             <div className="form-group">
               <label htmlFor="name">Country Name</label>
               <input
@@ -383,6 +411,7 @@ export default function ManageCountriesPage() {
                 onChange={handleCountryInputChange}
               />
             </div>
+
             <div className="form-group">
               <label>Slug (auto-generated)</label>
               <input
@@ -393,17 +422,28 @@ export default function ManageCountriesPage() {
                 style={{ backgroundColor: "#f3f4f6", color: "#6b7280" }}
               />
             </div>
+
+            {/* DESCRIPTION DENGAN TINYMCE */}
             <div className="form-group">
               <label htmlFor="description">Description</label>
-              <textarea
-                id="description"
-                name="description"
-                value={currentCountry.description || ""}
-                onChange={handleCountryInputChange}
-              ></textarea>
+              <Editor
+                apiKey="x8xghgpenol95jtgpaxe49f2aamjznnayc6bihzwssm7blg2"
+                onInit={(_, editor) => (editorRef.current = editor)}
+                initialValue={currentCountry.description || ""}
+                init={{
+                  height: 400,
+                  menubar: true,
+                  plugins:
+                    "advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table help wordcount",
+                  toolbar:
+                    "undo redo | blocks | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | image link | removeformat",
+                  content_style:
+                    "body { font-family: Arial, sans-serif; font-size: 14px; }",
+                }}
+              />
             </div>
 
-            {/* 1. UPLOAD IMAGE */}
+            {/* UPLOAD IMAGE */}
             <div className="form-group image-upload-group">
               <label>Featured Image</label>
               {isEditingCountry && currentCountry.featuredImage && (
@@ -417,13 +457,12 @@ export default function ManageCountriesPage() {
               <input type="file" accept="image/*" onChange={handleFileChange} />
             </div>
 
-            {/* 2. ?? UPLOAD DOKUMEN */}
+            {/* UPLOAD DOKUMEN */}
             <div className="form-group image-upload-group">
               <label>File Persyaratan (PDF/Word)</label>
-
               {isEditingCountry && currentCountry.requirementFile && (
                 <div style={{ marginBottom: "8px", fontSize: "0.9rem" }}>
-                  ? File tersimpan:
+                  ?? File tersimpan:{" "}
                   <a
                     href={currentCountry.requirementFile}
                     target="_blank"
@@ -433,7 +472,6 @@ export default function ManageCountriesPage() {
                   </a>
                 </div>
               )}
-
               <input
                 type="file"
                 accept=".pdf,.doc,.docx"
@@ -465,7 +503,7 @@ export default function ManageCountriesPage() {
         </div>
       )}
 
-      {/* MODAL 2 & 3 (PACKAGE) SAMA SEPERTI SEBELUMNYA */}
+      {/* MODAL 2: PACKAGE LIST (SAMA SEPERTI SEBELUMNYA) */}
       {isPackageListModalOpen && (
         <div className="modal-overlay" onClick={handleClosePackageManager}>
           <div
@@ -535,6 +573,7 @@ export default function ManageCountriesPage() {
         </div>
       )}
 
+      {/* MODAL 3: PACKAGE FORM (SAMA SEPERTI SEBELUMNYA) */}
       {isPackageFormModalOpen && (
         <div className="modal-overlay">
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>

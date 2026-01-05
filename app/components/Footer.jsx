@@ -27,10 +27,9 @@ export default function Footer() {
                 />
                 <p className="tagline">Solusi Mudah dan Cepat Urus Visa</p>
                 <div className="social-icons">
-                <a href="#" aria-label="Instagram"><IconInstagram /></a>
+                <a href="https://www.instagram.com/mastervisaku/" aria-label="Instagram"><IconInstagram /></a>
                 <a href="#" aria-label="YouTube"><IconYoutube /></a>
-                <a href="#" aria-label="Facebook"><IconFacebook /></a>
-                </div>
+                <a href="https://www.facebook.com/profile.php?id=61584864381290" aria-label="Facebook"><IconFacebook /></a>                </div>
             </div>
 
             <div className="footer-col" id="footer-col-2">

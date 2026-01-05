@@ -7,7 +7,7 @@ import "./detail-page.scss";
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 // --- ICON IMPORTS ---
-import { IoArrowBack, IoCheckmarkOutline, IoClose } from "react-icons/io5";
+import { IoArrowBack, IoCheckmarkOutline, IoClose, IoLogoWhatsapp } from "react-icons/io5";
 
 // --- Helper Functions ---
 const formatRupiah = (number) => {
@@ -29,8 +29,7 @@ export default function PackageDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [personCount, setPersonCount] = useState(1);
-  const [subtotal, setSubtotal] = useState(0);
-  const downPayment = 20000;
+  const [checkoutPrice, setCheckoutPrice] = useState(0);
 
   // --- States untuk Modal dan Form Checkout ---
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -65,11 +64,13 @@ export default function PackageDetailPage() {
     fetchPackage();
   }, [countrySlug, packageSlug]);
 
+  // Update harga checkout - SELALU PAKAI PRICE1
   useEffect(() => {
     if (packageData) {
-      setSubtotal(downPayment * personCount);
+      // HANYA PAKAI price1 untuk semua kalkulasi
+      setCheckoutPrice(packageData.price1 * personCount);
     }
-  }, [personCount, packageData, downPayment]);
+  }, [personCount, packageData]);
 
   // --- Handlers ---
   const handleCountChange = (amount) => {
@@ -89,6 +90,13 @@ export default function PackageDetailPage() {
       }
       return newInfo;
     });
+  };
+
+  // Handler untuk hubungi admin via WhatsApp
+  const handleContactAdmin = () => {
+    const message = `Halo Admin, saya tertarik dengan paket *${packageData.title}* (${packageData.country.name}) untuk *${personCount} orang*. Mohon info harga spesialnya.`;
+    const whatsappUrl = `https://wa.me/6285925000659?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   const handleCheckout = async () => {
@@ -111,7 +119,7 @@ export default function PackageDetailPage() {
         packageId: packageData.id,
         packageTitle: packageData.title,
         personCount: personCount,
-        totalAmount: subtotal,
+        totalAmount: checkoutPrice,
         customerName: customerInfo.name,
         customerEmail: customerInfo.email,
         customerPhone: customerInfo.phone,
@@ -131,7 +139,26 @@ export default function PackageDetailPage() {
       }
 
       const { invoiceUrl } = await response.json();
-      window.location.href = invoiceUrl;
+      
+      // Buka Xendit di tab baru (seperti target="_blank")
+      window.open(invoiceUrl, '_blank');
+      
+      // Tutup modal dan reset form
+      setIsModalOpen(false);
+      setIsProcessing(false);
+      
+      // Reset customer info form
+      setCustomerInfo({
+        name: "",
+        email: "",
+        phone: "",
+        departureDate: "",
+        returnDate: "",
+      });
+      
+      // Optional: Reset counter juga
+      // setPersonCount(1);
+      
     } catch (error) {
       alert(error.message);
       setIsProcessing(false);
@@ -145,6 +172,10 @@ export default function PackageDetailPage() {
     !customerInfo.phone ||
     !customerInfo.departureDate ||
     !customerInfo.returnDate;
+
+  // Cek apakah harus tampilkan button "Hubungi Admin"
+  // LOGIKA: >2 orang (3+) = hubungi admin
+  const showContactAdmin = personCount > 2;
 
   // --- Render Logic ---
   if (isLoading)
@@ -209,40 +240,38 @@ export default function PackageDetailPage() {
                   ))}
                 </ul>
               </div>
+              
+              {/* PRICING SECTION - HANYA PRICE1 */}
               <div className="col-1-row-3">
                 <h4>Pricing</h4>
-                <div className="table-wrapper">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th></th>
-                        <th>1</th>
-                        <th>2</th>
-                        <th>3–6</th>
-                        <th>&gt;7</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Price per person</td>
-                        <td>{formatRupiah(packageData.price1)}</td>
-                        <td>{formatRupiah(packageData.price2)}</td>
-                        <td>{formatRupiah(packageData.price3_6)}</td>
-                        <td>{formatRupiah(packageData.price7plus)}</td>
-                      </tr>
-                      <tr>
-                        <td>Down payment</td>
-                        <td colSpan="4">
-                          {formatRupiah(downPayment)} / applicant
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div className="pricing-simple">
+                  <div className="price-display">
+                    <div className="price-main">
+                      <span className="price-label">Harga per orang</span>
+                      <span className="price-value">{formatRupiah(packageData.price1)}</span>
+                    </div>
+                    <p className="price-note">Harga berlaku untuk pemesanan 1-2 orang</p>
+                  </div>
+                  
+                  <div className="bulk-order-info">
+                    <p className="bulk-title">
+                      <strong>Pemesanan untuk 3 orang atau lebih?</strong>
+                    </p>
+                    <p className="bulk-description">
+                      Dapatkan harga spesial! Hubungi admin kami untuk penawaran terbaik.
+                    </p>
+                    <button 
+                      className="btn-contact-admin-inline"
+                      onClick={handleContactAdmin}
+                    >
+                      <IoLogoWhatsapp /> Hubungi Admin untuk Harga Spesial
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Kolom Kanan - Box Checkout (Akan disembunyikan di mobile oleh CSS) */}
+            {/* Kolom Kanan - Box Checkout */}
             <div className="col-2">
               <aside className="sidebar">
                 <div className="checkout-box">
@@ -257,18 +286,38 @@ export default function PackageDetailPage() {
                     <input type="text" value={personCount} readOnly />
                     <button onClick={() => handleCountChange(1)}>+</button>
                   </div>
-                  <div className="subtotal">
-                    <p>
-                      Subtotal <span>Down Payment (DP)</span>
-                    </p>
-                    <h3>{formatRupiah(subtotal)}</h3>
-                  </div>
-                  <button
-                    className="checkout-btn"
-                    onClick={() => setIsModalOpen(true)}
-                  >
-                    Checkout
-                  </button>
+                  
+                  {/* Tampilkan subtotal atau info hubungi admin */}
+                  {!showContactAdmin ? (
+                    <>
+                      <div className="subtotal">
+                        <p>
+                          Total Pembayaran <span>({personCount} orang)</span>
+                        </p>
+                        <h3>{formatRupiah(checkoutPrice)}</h3>
+                      </div>
+                      <button
+                        className="checkout-btn"
+                        onClick={() => setIsModalOpen(true)}
+                      >
+                        Checkout Sekarang
+                      </button>
+                    </>
+                  ) : (
+                    <div className="admin-contact-section">
+                      <div className="info-box-admin">
+                        <p>
+                          Untuk pemesanan <strong>{personCount} orang atau lebih</strong>, silakan hubungi admin untuk mendapatkan harga spesial.
+                        </p>
+                      </div>
+                      <button
+                        className="btn-contact-admin"
+                        onClick={handleContactAdmin}
+                      >
+                        <IoLogoWhatsapp /> Hubungi Admin
+                      </button>
+                    </div>
+                  )}
                 </div>
               </aside>
             </div>
@@ -276,7 +325,7 @@ export default function PackageDetailPage() {
         </div>
       </section>
 
-      {/* Bar checkout khusus untuk mobile (Akan ditampilkan di mobile oleh CSS) */}
+      {/* Bar checkout khusus untuk mobile */}
       <div className="mobile-checkout-bar">
         <div className="applicant-details">
           <span>Jumlah applicants</span>
@@ -291,16 +340,27 @@ export default function PackageDetailPage() {
             <button onClick={() => handleCountChange(1)}>+</button>
           </div>
         </div>
-        <button
-          className="checkout-btn-mobile"
-          onClick={() => setIsModalOpen(true)}
-        >
-          Checkout (DP) - {formatRupiah(subtotal)}
-        </button>
+        
+        {!showContactAdmin ? (
+          <button
+            className="checkout-btn-mobile"
+            onClick={() => setIsModalOpen(true)}
+          >
+            Checkout - {formatRupiah(checkoutPrice)}
+          </button>
+        ) : (
+          <button
+            className="checkout-btn-mobile contact-admin"
+            onClick={handleContactAdmin}
+          >
+            <IoLogoWhatsapp /> Hubungi Admin
+          </button>
+        )}
       </div>
 
       {/* --- MODAL/POPUP UNTUK INFO PELANGGAN --- */}
-      {isModalOpen && (
+      {/* Modal hanya muncul jika personCount <= 2 */}
+      {isModalOpen && !showContactAdmin && (
         <div
           className="modal-overlay"
           onClick={() => !isProcessing && setIsModalOpen(false)}
@@ -374,7 +434,7 @@ export default function PackageDetailPage() {
             <div className="info-box">
               <p>
                 Setelah mengisi form ini, Anda akan diarahkan ke halaman
-                pembayaran DP. Tim kami akan menghubungi Anda melalui WhatsApp
+                pembayaran. Tim kami akan menghubungi Anda melalui WhatsApp
                 untuk memandu proses pengajuan visa setelah pembayaran berhasil.
               </p>
             </div>
@@ -383,7 +443,7 @@ export default function PackageDetailPage() {
               onClick={handleCheckout}
               disabled={isProcessing || isFormInvalid}
             >
-              {isProcessing ? "Memproses..." : "Lanjut"}
+              {isProcessing ? "Memproses..." : "Lanjut ke Pembayaran"}
             </button>
           </div>
         </div>

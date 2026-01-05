@@ -1,5 +1,6 @@
 #detail-package-section {
   padding-top: calc(120px + 2rem);
+  
   .container {
     .detail-package-content {
       display: grid;
@@ -10,7 +11,7 @@
         display: flex;
         flex-direction: column;
         gap: 2rem;
-        min-width: 0; // <<< KUNCI PERBAIKAN DI SINI
+        min-width: 0;
 
         button.back-link {
           background-color: unset;
@@ -21,11 +22,18 @@
           font-size: 1rem;
           cursor: pointer;
           width: max-content;
+          transition: opacity 0.2s ease;
+          
+          &:hover {
+            opacity: 0.7;
+          }
         }
+        
         .col-1-row-2 {
           display: flex;
           flex-direction: column;
           gap: 1rem;
+          
           .country-tag {
             color: var(--col-purple-1);
             background-color: #ffcbee47;
@@ -36,28 +44,39 @@
             font-weight: 400;
             display: inline-block;
           }
+          
           .package-title {
             font-weight: 400;
             font-size: 1.4rem;
+            line-height: 1.4;
           }
+          
           .package-description {
             width: 70%;
             line-height: 1.5;
             color: #292929b5;
-
-            @media (max-width: 425px) {
-              width: 100%;
-            }
           }
+          
           .services-list {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
+            
+            p {
+              font-weight: 500;
+              margin-bottom: 0.25rem;
+            }
+            
             .service-item {
               color: #292929b5;
               display: flex;
               align-items: center;
               gap: 0.5rem;
+              
+              svg {
+                flex-shrink: 0;
+                color: #25d366;
+              }
             }
           }
         }
@@ -67,51 +86,113 @@
             font-size: 1.4rem;
             font-weight: 400;
             color: #1f2937;
+            margin-bottom: 1.5rem;
           }
 
-          .table-wrapper {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 5px;
-          }
+          // ============================================
+          // PRICING SIMPLE - PRICE1 ONLY
+          // ============================================
+          .pricing-simple {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
 
-          table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: center;
-            font-size: 0.95rem;
-            min-width: 600px; // Memaksa tabel memiliki lebar minimal
-
-            th,
-            td {
-              padding: 1.25rem 0.75rem;
-              white-space: nowrap; // Mencegah teks turun baris
-            }
-            thead th {
-              color: var(--col-black-1);
-              font-weight: 400;
+            .price-display {
+              background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+              padding: 2rem 1.5rem;
+              text-align: center;
               border-bottom: 1px solid #e5e7eb;
+
+              .price-main {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                margin-bottom: 1rem;
+
+                .price-label {
+                  font-size: 0.95rem;
+                  color: #6b7280;
+                  font-weight: 500;
+                  text-transform: uppercase;
+                  letter-spacing: 0.5px;
+                }
+
+                .price-value {
+                  font-size: 2.5rem;
+                  font-weight: 700;
+                  color: #6b1b4d;
+                  line-height: 1;
+                }
+              }
+
+              .price-note {
+                font-size: 0.85rem;
+                color: #9ca3af;
+                margin: 0;
+                font-style: italic;
+              }
             }
-            tbody {
-              tr {
-                border-bottom: 1px solid #e5e7eb;
+
+            .bulk-order-info {
+              background: linear-gradient(135deg, #6b1b4d 0%, #8b2462 100%);
+              color: white;
+              padding: 1.5rem;
+              text-align: center;
+
+              .bulk-title {
+                font-size: 1rem;
+                margin: 0 0 0.5rem 0;
+
+                strong {
+                  font-weight: 600;
+                }
               }
-              tr:last-child {
-                border-bottom: none;
+
+              .bulk-description {
+                font-size: 0.9rem;
+                margin: 0 0 1rem 0;
+                opacity: 0.95;
+                line-height: 1.5;
               }
-              tr:nth-child(odd) {
-                background-color: #fdf5f9;
-              }
-              td {
-                color: #4b5563;
-              }
-              td:first-child {
-                text-align: left;
-                font-weight: 500;
-                color: #5e1a45;
-                padding-left: 1.5rem;
+
+              .btn-contact-admin-inline {
+                background: white;
+                color: #6b1b4d;
+                border: none;
+                padding: 0.75rem 1.5rem;
+                border-radius: 6px;
+                font-weight: 600;
+                font-size: 0.95rem;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                transition: all 0.3s ease;
+                width: 100%;
+                max-width: 320px;
+
+                svg {
+                  font-size: 1.2rem;
+                }
+
+                &:hover {
+                  background: #f0f0f0;
+                  transform: translateY(-2px);
+                  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                }
+                
+                &:active {
+                  transform: translateY(0);
+                }
               }
             }
+          }
+
+          // Hide old table if exists
+          .table-wrapper {
+            display: none;
           }
         }
       }
@@ -121,6 +202,7 @@
           position: sticky;
           top: calc(120px + 2rem);
         }
+        
         .checkout-box {
           background-color: white;
           padding: 1.75rem;
@@ -142,6 +224,7 @@
             overflow: hidden;
             margin-bottom: 1.5rem;
             align-items: center;
+            
             button {
               width: 40px;
               height: 40px;
@@ -152,14 +235,17 @@
               color: #9ca3af;
               cursor: pointer;
               transition: background-color 0.2s ease;
+              
               &:hover:not(:disabled) {
                 background-color: #f3f4f6;
               }
+              
               &:disabled {
                 color: #e5e7eb;
                 cursor: not-allowed;
               }
             }
+            
             input {
               width: 100%;
               border: none;
@@ -170,6 +256,7 @@
               font-size: 1.1rem;
               font-weight: 600;
               color: #1f2937;
+              
               &:focus {
                 outline: none;
               }
@@ -180,6 +267,7 @@
             border-top: 1px solid #e5e7eb;
             padding-top: 1.5rem;
             margin-bottom: 1.5rem;
+            
             p {
               display: flex;
               justify-content: space-between;
@@ -187,16 +275,19 @@
               margin-bottom: 0.5rem;
               font-weight: 500;
               font-size: 1rem;
+              
               span {
                 color: #9ca3af;
                 font-weight: 400;
                 font-size: 0.85rem;
               }
             }
+            
             h3 {
               font-size: 2.25rem;
               font-weight: 400;
               margin-top: 0.25rem;
+              color: #111827;
             }
           }
 
@@ -208,10 +299,74 @@
             border: none;
             border-radius: 30px;
             font-size: 1rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: background-color 0.2s ease;
+            transition: all 0.2s ease;
+            
             &:hover {
               background-color: #4a1537;
+              transform: translateY(-1px);
+              box-shadow: 0 4px 12px rgba(107, 27, 77, 0.3);
+            }
+            
+            &:active {
+              transform: translateY(0);
+            }
+          }
+
+          // ============================================
+          // ADMIN CONTACT SECTION
+          // ============================================
+          .admin-contact-section {
+            margin-top: 1rem;
+
+            .info-box-admin {
+              background: #fff3cd;
+              border-left: 4px solid #ffc107;
+              padding: 1rem;
+              border-radius: 4px;
+              margin-bottom: 1rem;
+
+              p {
+                margin: 0;
+                font-size: 0.9rem;
+                color: #856404;
+                line-height: 1.5;
+
+                strong {
+                  font-weight: 600;
+                }
+              }
+            }
+
+            .btn-contact-admin {
+              width: 100%;
+              background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+              color: white;
+              border: none;
+              padding: 1rem;
+              border-radius: 8px;
+              font-weight: 600;
+              font-size: 1rem;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.5rem;
+              transition: all 0.3s ease;
+
+              svg {
+                font-size: 1.3rem;
+              }
+
+              &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+              }
+
+              &:active {
+                transform: translateY(0);
+              }
             }
           }
         }
@@ -220,6 +375,9 @@
   }
 }
 
+// ============================================
+// MODAL STYLES
+// ============================================
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -257,6 +415,8 @@
     font-size: 1.5rem;
     cursor: pointer;
     color: #9ca3af;
+    transition: color 0.2s;
+    
     &:hover {
       color: #111827;
     }
@@ -300,6 +460,7 @@
   .date-inputs {
     display: flex;
     gap: 1rem;
+    
     > div {
       flex: 1;
     }
@@ -311,6 +472,7 @@
     padding: 1rem;
     margin-bottom: 1.5rem;
     border-radius: 4px;
+    
     p {
       margin: 0;
       color: var(--col-black-1);
@@ -328,19 +490,23 @@
     padding: 1rem;
     border: none;
     font-size: 1rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.2s;
-    -webkit-border-radius: 30px;
-    -moz-border-radius: 30px;
-    -ms-border-radius: 30px;
-    -o-border-radius: 30px;
+    transition: all 0.2s;
+
+    &:hover:not(:disabled) {
+      background-color: #4a1537;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(107, 27, 77, 0.3);
+    }
 
     &:disabled {
       background-color: #9ca3af;
       cursor: not-allowed;
-      &:hover {
-        background-color: #9ca3af;
-      }
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
     }
   }
 }
@@ -356,6 +522,9 @@
   }
 }
 
+// ============================================
+// MOBILE CHECKOUT BAR
+// ============================================
 .mobile-checkout-bar {
   display: none;
   position: fixed;
@@ -380,6 +549,7 @@
     span {
       font-size: 1rem;
       color: var(--col-black-2);
+      font-weight: 500;
     }
 
     .number-stepper {
@@ -387,6 +557,7 @@
       align-items: center;
       background-color: white;
       border-radius: 999px;
+      gap: 0.5rem;
 
       button {
         background: none;
@@ -394,21 +565,31 @@
         color: var(--col-purple-1);
         font-size: 1.5rem;
         line-height: 1;
-        width: 25px;
-        height: 25px;
+        width: 32px;
+        height: 32px;
         cursor: pointer;
-        box-shadow: 0 0 1px 1px var(--col-black-2);
+        box-shadow: 0 0 0 1px var(--col-black-2);
         border-radius: 50%;
-        -webkit-border-radius: 50%;
-        -moz-border-radius: 50%;
-        -ms-border-radius: 50%;
-        -o-border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        
+        &:active:not(:disabled) {
+          transform: scale(0.95);
+        }
+        
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
       }
+      
       input {
         background: none;
         border: none;
         color: var(--col-black-1);
-        width: 35px;
+        width: 40px;
         text-align: center;
         font-size: 1.1rem;
         font-weight: bold;
@@ -421,34 +602,66 @@
     color: white;
     border: none;
     border-radius: 999px;
-    padding: 1rem 3rem;
+    padding: 1rem 2rem;
     width: 100%;
     font-size: 1rem;
+    font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.2s ease;
+    transition: all 0.2s ease;
+    
     &:hover {
       background-color: #4a1537;
+    }
+    
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &.contact-admin {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+
+      svg {
+        font-size: 1.2rem;
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, #1fbd5a 0%, #0f7569 100%);
+      }
     }
   }
 }
 
-// Media Query untuk Layar Tablet dan Mobile
+// ============================================
+// RESPONSIVE BREAKPOINTS
+// ============================================
+
+// Tablet & Mobile (Hide sidebar, show mobile bar)
 @media (max-width: 992px) {
   #detail-package-section {
-    padding-bottom: 120px;
+    padding-bottom: 140px; // Space for mobile checkout bar
+    padding-top: calc(100px + 1.5rem);
   }
 
   .detail-package-content {
     grid-template-columns: 1fr !important;
     gap: 1.5rem;
 
-    .col-1 .package-description {
-      width: 100%;
+    .col-1 {
+      .col-1-row-2 {
+        .package-description {
+          width: 100%;
+        }
+      }
     }
 
     .col-2 {
-      display: none;
+      display: none; // Hide sidebar on mobile
     }
   }
 
@@ -458,12 +671,179 @@
   }
 }
 
-@media (max-width: 425px) {
-  .modal-content {
-    max-height: calc(100vh - 200px);
-    overflow-y: auto;
+// Tablet specific
+@media (max-width: 768px) {
+  #detail-package-section {
+    .col-1 {
+      gap: 1.5rem;
+      
+      .col-1-row-2 {
+        .package-title {
+          font-size: 1.25rem;
+        }
+      }
+      
+      .col-1-row-3 {
+        h4 {
+          font-size: 1.2rem;
+        }
+        
+        .pricing-simple {
+          .price-display {
+            padding: 1.5rem 1rem;
+            
+            .price-main {
+              .price-value {
+                font-size: 2rem;
+              }
+            }
+          }
+
+          .bulk-order-info {
+            padding: 1.25rem 1rem;
+
+            .btn-contact-admin-inline {
+              font-size: 0.9rem;
+              padding: 0.75rem 1.25rem;
+            }
+          }
+        }
+      }
+    }
   }
+}
+
+// Mobile specific
+@media (max-width: 425px) {
+  #detail-package-section {
+    padding-top: calc(90px + 1rem);
+    
+    .col-1 {
+      .col-1-row-2 {
+        .package-title {
+          font-size: 1.1rem;
+        }
+        
+        .package-description {
+          font-size: 0.9rem;
+        }
+        
+        .services-list {
+          font-size: 0.9rem;
+        }
+      }
+      
+      .col-1-row-3 {
+        .pricing-simple {
+          .price-display {
+            padding: 1.25rem 1rem;
+            
+            .price-main {
+              gap: 0.5rem;
+              
+              .price-label {
+                font-size: 0.85rem;
+              }
+              
+              .price-value {
+                font-size: 1.75rem;
+              }
+            }
+            
+            .price-note {
+              font-size: 0.8rem;
+            }
+          }
+
+          .bulk-order-info {
+            padding: 1rem;
+            
+            .bulk-title {
+              font-size: 0.9rem;
+            }
+            
+            .bulk-description {
+              font-size: 0.85rem;
+            }
+
+            .btn-contact-admin-inline {
+              font-size: 0.85rem;
+              padding: 0.75rem 1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .modal-content {
+    padding: 2rem 1.5rem;
+    max-height: calc(100vh - 100px);
+    
+    h2 {
+      font-size: 1.25rem;
+    }
+    
+    .form-group {
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      input[type="date"] {
+        font-size: 0.95rem;
+        padding: 0.65rem 0.875rem;
+      }
+    }
+  }
+
   .date-inputs {
     flex-direction: column;
+    gap: 0;
+  }
+  
+  .mobile-checkout-bar {
+    padding: 1rem;
+    
+    .applicant-details {
+      span {
+        font-size: 0.9rem;
+      }
+      
+      .number-stepper {
+        button {
+          width: 28px;
+          height: 28px;
+          font-size: 1.25rem;
+        }
+        
+        input {
+          width: 35px;
+          font-size: 1rem;
+        }
+      }
+    }
+    
+    .checkout-btn-mobile {
+      font-size: 0.95rem;
+      padding: 0.875rem 1.5rem;
+      
+      &.contact-admin {
+        padding: 0.875rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+// Extra small devices
+@media (max-width: 375px) {
+  .mobile-checkout-bar {
+    .checkout-btn-mobile {
+      font-size: 0.85rem;
+      padding: 0.75rem 1rem;
+      
+      &.contact-admin {
+        font-size: 0.8rem;
+      }
+    }
   }
 }

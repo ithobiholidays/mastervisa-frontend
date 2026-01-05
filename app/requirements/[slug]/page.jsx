@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import CtaSection from "../../components/CtaSection"; 
-import "./requirements.scss"; // Kita buat stylenya di langkah 2
+import "./requirements.scss";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
@@ -17,7 +17,6 @@ export default function RequirementPage() {
   useEffect(() => {
     const fetchCountry = async () => {
       try {
-        // Kita ambil data detail negara berdasarkan slug
         const res = await fetch(`${API_URL}/api/countries/slug/${slug}`);
         if (!res.ok) throw new Error("Negara tidak ditemukan");
         const data = await res.json();
@@ -44,7 +43,7 @@ export default function RequirementPage() {
       >
         <div className="overlay"></div>
         <div className="content">
-          <h1>Syarat & Ketentuan Visa {country.name}</h1>
+          <h1>Syarat & Ketentuan <br /> Visa {country.name}</h1>
         </div>
       </section>
 
@@ -52,19 +51,48 @@ export default function RequirementPage() {
       <section className="req-content-section">
         <div className="container">
           
+          {/* Download Card - Design Baru dari Gambar */}
+          {country.requirementFile && (
+            <div className="download-card-top">
+              <div className="download-icon">
+                <i className="fa-solid fa-file-pdf"></i>
+              </div>
+              <div className="download-info">
+                <h3>Dokumen Persyaratan Lengkap</h3>
+                <p>Download file PDF berisi semua informasi persyaratan visa {country.name}</p>
+              </div>
+              <a 
+                href={country.requirementFile} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="btn-download-primary"
+              >
+                <i className="fa-solid fa-download"></i>
+                <span>Download PDF</span>
+              </a>
+            </div>
+          )}
+
           <div className="content-card">
-            {/* 1. Deskripsi (Dari Database) */}
+            {/* 1. Deskripsi (Dari Database) - Render HTML dari TinyMCE */}
             <div className="description-box">
               <h2>Tentang Visa {country.name}</h2>
-              {/* Menampilkan deskripsi dengan line-break yang sesuai */}
-              <p style={{ whiteSpace: "pre-line", lineHeight: "1.8", color: "#444" }}>
-                {country.description || "Tidak ada deskripsi untuk negara ini."}
-              </p>
+              {/* Menampilkan deskripsi HTML dari TinyMCE */}
+              {country.description ? (
+                <div 
+                  className="description-content"
+                  dangerouslySetInnerHTML={{ __html: country.description }}
+                />
+              ) : (
+                <p style={{ color: "#999", fontStyle: "italic" }}>
+                  Tidak ada deskripsi untuk negara ini.
+                </p>
+              )}
             </div>
 
             <hr className="divider" />
 
-            {/* 2. Tombol Download File */}
+            {/* 2. Tombol Download File - Section Original */}
             <div className="download-section">
               <h3>Dokumen Persyaratan</h3>
               <p>Silakan unduh file lengkap persyaratan visa di bawah ini:</p>
@@ -90,7 +118,7 @@ export default function RequirementPage() {
                <Link href="/" className="btn-back">
                  Kembali ke Beranda
                </Link>
-               <Link href={`/${country.slug}/packages`} className="btn-booking">
+               <Link href={`/${country.slug}`} className="btn-booking">
                  Lihat Paket Visa
                </Link>
             </div>

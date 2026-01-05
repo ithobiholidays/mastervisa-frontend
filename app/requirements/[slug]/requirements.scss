@@ -19,20 +19,42 @@
   .content {
     position: relative;
     z-index: 2;
+
     h1 {
-      font-size: 5rem;
+      font-size: 3.5rem;
       font-weight: 600;
       text-transform: uppercase;
       text-shadow: 0 4px 10px rgba(0,0,0,0.5);
 
-      @media (max-width : 600px) {
-        font-size: 3rem;
-      }
+      @media (max-width: 1000px) { font-size: 2.7rem; }
+      @media (max-width: 800px) { font-size: 2.3rem; }
+      @media (max-width: 650px) { font-size: 2rem; }
+      @media (max-width: 500px) { font-size: 1.8rem; }
+    }
+  }
+}
 
-      @media (max-width : 425px) {
-        font-size: 2.5rem;
-      }      
+.description-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 
+  /* h2 biar tidak nge-push tombol */
+  h2 {
+    margin-bottom: 0 !important;
+  }
+
+  /* Center tombol di mobile */
+  @media (max-width: 768px) {
+    justify-content: center;
+    text-align: center;
+
+    h2 {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 1rem !important;
     }
   }
 }
@@ -47,6 +69,162 @@
     margin: 0 auto;
   }
 
+  // ============================================
+  // DOWNLOAD CARD TOP - HANYA TAMBAHAN BARU
+  // ============================================
+  .download-card-top {
+    background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(219, 39, 119, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 50px rgba(219, 39, 119, 0.35);
+    }
+
+    .download-icon {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      i {
+        font-size: 2.5rem;
+        color: white;
+      }
+    }
+
+    .download-info {
+      flex: 1;
+      color: white;
+
+      h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        margin-top: 0;
+      }
+
+      p {
+        font-size: 1rem;
+        opacity: 0.95;
+        margin: 0;
+      }
+    }
+
+    .btn-download-primary {
+      background: white;
+      color: #db2777;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      white-space: nowrap;
+
+      i {
+        font-size: 1.1rem;
+      }
+
+      &:hover {
+        background: #f9fafb;
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      &:active {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 992px) {
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem 1.5rem;
+
+      .download-icon {
+        width: 70px;
+        height: 70px;
+
+        i {
+          font-size: 2rem;
+        }
+      }
+
+      .download-info {
+        h3 {
+          font-size: 1.25rem;
+        }
+
+        p {
+          font-size: 0.95rem;
+        }
+      }
+
+      .btn-download-primary {
+        width: 100%;
+        justify-content: center;
+        font-size: 1rem;
+        padding: 0.9rem 1.75rem;
+      }
+    }
+
+    @media (max-width: 425px) {
+      padding: 1.5rem 1rem;
+      gap: 1.25rem;
+
+      .download-icon {
+        width: 60px;
+        height: 60px;
+
+        i {
+          font-size: 1.75rem;
+        }
+      }
+
+      .download-info {
+        h3 {
+          font-size: 1.1rem;
+        }
+
+        p {
+          font-size: 0.85rem;
+        }
+      }
+
+      .btn-download-primary {
+        font-size: 0.9rem;
+        padding: 0.8rem 1.5rem;
+
+        span {
+          display: none;
+        }
+
+        i {
+          font-size: 1.2rem;
+        }
+      }
+    }
+  }
+
+  // ============================================
+  // SEMUA STYLE ORIGINAL - TIDAK DIUBAH
+  // ============================================
   .content-card {
     background: white;
     padding: 3rem;
@@ -56,13 +234,15 @@
 
   .description-box {
     margin-bottom: 2rem;
+
     h2 {
       font-size: 1.8rem;
       color: #1f2937;
       margin-bottom: 1rem;
-      border-left: 5px solid var(--col-purple-1); // Aksen Ungu
+      border-left: 5px solid var(--col-purple-1);
       padding-left: 1rem;
     }
+
     p {
       font-size: 1.1rem;
     }
@@ -76,7 +256,7 @@
 
   .download-section {
     text-align: center;
-    background-color: #fdf2f8; // Aksen pink tipis
+    background-color: #fdf2f8;
     padding: 2rem;
     border-radius: 12px;
     border: 1px dashed #db2777;
@@ -85,6 +265,7 @@
       color: #db2777;
       margin-bottom: 0.5rem;
     }
+
     p {
       margin-bottom: 1.5rem;
       color: #666;
@@ -104,8 +285,8 @@
       transition: 0.3s;
       box-shadow: 0 4px 15px rgba(219, 39, 119, 0.3);
 
-      @media (max-width : 425px) {
-        font-size: .6rem;
+      @media (max-width: 425px) {
+        font-size: 0.6rem;
       }
 
       &:hover {
@@ -113,10 +294,53 @@
         transform: translateY(-3px);
       }
     }
-    
+
     .no-file-alert {
-        color: #999;
-        font-style: italic;
+      color: #999;
+      font-style: italic;
+    }
+  }
+
+  .btn-download-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(219, 39, 119, 0.25);
+    white-space: nowrap;
+
+    i {
+      font-size: 1.1rem;
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, #be185d 0%, #9f1239 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.35);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      font-size: 0.85rem;
+      padding: 0.65rem 1.25rem;
+
+      i {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 425px) {
+      padding: 0.6rem 1rem;
     }
   }
 
@@ -124,37 +348,50 @@
     display: flex;
     justify-content: space-between;
     margin-top: 3rem;
-    
+
     a {
-        text-decoration: none;
-        font-weight: 600;
+      text-decoration: none;
+      font-weight: 600;
     }
 
     .btn-back {
-        color: #666;
-        &:hover { color: #000; text-decoration: underline; }
+      color: #666;
+
+      &:hover {
+        color: #000;
+        text-decoration: underline;
+      }
     }
 
     .btn-booking {
-        color: var(--col-purple-1);
-        &:hover { color: #4c1d95; text-decoration: underline; }
+      color: var(--col-purple-1);
+
+      &:hover {
+        color: #4c1d95;
+        text-decoration: underline;
+      }
     }
   }
 }
 
-// Loading State
-.loading-container, .error-container {
-    height: 50vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    color: #666;
-    flex-direction: column;
-    gap: 1rem;
+.loading-container,
+.error-container {
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #666;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 @media (max-width: 768px) {
-    .req-hero-section h1 { font-size: 2rem; }
-    .content-card { padding: 1.5rem; }
+  .req-hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .content-card {
+    padding: 1.5rem;
+  }
 }
