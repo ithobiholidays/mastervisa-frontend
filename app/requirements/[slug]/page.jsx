@@ -6,7 +6,7 @@ import Link from "next/link";
 import CtaSection from "../../components/CtaSection"; 
 import "./requirements.scss";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 export default function RequirementPage() {
   const { slug } = useParams();

@@ -8,7 +8,7 @@ import "./blogposts.scss";
 import { IoArrowBack } from "react-icons/io5";
 import { IoMdAdd } from "react-icons/io";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 export default function BlogList() {
   const [blogs, setBlogs] = useState([]);

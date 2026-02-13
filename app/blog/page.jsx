@@ -7,7 +7,7 @@ import Image from "next/image";
 import CtaSection from "../components/CtaSection";
 import "./blog-page.scss";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 const createExcerpt = (htmlContent, maxLength = 100) => {
   if (!htmlContent) return "";

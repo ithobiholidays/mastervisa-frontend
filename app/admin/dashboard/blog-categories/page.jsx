@@ -5,7 +5,7 @@ import { IoMdArrowBack, IoMdAdd } from "react-icons/io";
 import { FaTrash } from "react-icons/fa"; // Ganti icon trash biar seragam
 import "./blog-categories.scss";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 export default function BlogCategories() {
   const [categories, setCategories] = useState([]);

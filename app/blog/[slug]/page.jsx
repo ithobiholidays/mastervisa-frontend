@@ -10,7 +10,7 @@ import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
 
 import { IoChevronBackCircleOutline } from "react-icons/io5";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 export default function BlogDetail() {
   const { slug } = useParams();

@@ -3,7 +3,7 @@ import { useState } from "react";
 import "./login.scss";
 
 // --- PERBAIKAN #1: Gunakan URL API relatif yang anti gagal ---
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");

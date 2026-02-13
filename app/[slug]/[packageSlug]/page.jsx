@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import CtaSection from "../../components/CtaSection";
 import "./detail-page.scss";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://be.mastervisaku.com";
 
 // --- ICON IMPORTS ---
 import { IoArrowBack, IoCheckmarkOutline, IoClose, IoLogoWhatsapp } from "react-icons/io5";
