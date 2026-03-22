@@ -138,7 +138,7 @@ export default function Home() {
             </div>
             <div className="buttons">
               <a href="/service-list" className="global-btn transparent-btn">List Negara</a>
-              <a href="https://wa.me/6285925000659?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="global-btn purple-btn" target="__blank">Konsultasi Gratis</a>
+              <a href="https://wa.me/6287777747979?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="global-btn purple-btn" target="__blank">Konsultasi Gratis</a>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function Home() {
               Lihat Negara Lainnya
             </Link>
             <p className="consultation-prompt">Ingin ke Negara Lainnya? Konsultasikan dengan Tim Kami!</p>
-            <a href="https://wa.me/6285925000659?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="global-btn purple-btn" target="__blank">Konsultasi Gratis</a>
+            <a href="https://wa.me/6287777747979?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="global-btn purple-btn" target="__blank">Konsultasi Gratis</a>
           </div>
         </div>
       </section>
@@ -237,7 +237,7 @@ export default function Home() {
                 <li className="timeline-item"><div className="timeline-icon"><IconCheckCircle /></div><div className="timeline-content"><h4>Proses Pengajuan Visa</h4><p>Visa kamu langsung kami proses sesuai aturan kedutaan yang berlaku - aman, cepat, dan terjamin.</p></div></li>
                 <li className="timeline-item"><div className="timeline-icon"><IconCheckCircle /></div><div className="timeline-content"><h4>Visa Selesai & Siap Dipakai</h4><p>Setelah approve, visamu siap digunakan. Bisa diambil langsung atau dikirim ke alamatmu.</p></div></li>
               </ul>
-              <a href="https://wa.me/6285925000659?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="consultation-btn global-btn" target="__blank">Mulai Konsultasi</a>
+              <a href="https://wa.me/6287777747979?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="consultation-btn global-btn" target="__blank">Mulai Konsultasi</a>
             </div>
           </div>
         </div>
@@ -246,7 +246,7 @@ export default function Home() {
       <section id="faq-section" className="section high">
         <div className="container">
           <div className="faq-content">
-            <div className="faq-intro"><h2 className="section-title">Frequently Asked Questions</h2><a href="https://wa.me/6285925000659?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="faq-btn global-btn" target="__blank">Tanya ke Visa Expert</a></div>
+            <div className="faq-intro"><h2 className="section-title">Frequently Asked Questions</h2><a href="https://wa.me/6287777747979?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="faq-btn global-btn" target="__blank">Tanya ke Visa Expert</a></div>
             <div className="faq-accordion">
               {faqData.map((item, index) => (
                 <div className={`accordion-item ${openFaqIndex === index ? "active" : ""}`} key={index}>

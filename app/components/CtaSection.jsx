@@ -13,7 +13,7 @@ export default function CtaSection() {
             <a href="/service-list" className="cta-btn global-btn">
               List Negara
             </a>
-            <a href="https://wa.me/6285925000659?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="cta-btn solid-btn global-btn" target="__blank">
+            <a href="https://wa.me/6287777747979?text=Halo%20Admin%20Mastervisaku,%20saya%20ingin%20menanyakan%20beberapa%20informasi%20terkait%20layanan%20Anda." className="cta-btn solid-btn global-btn" target="__blank">
               Konsultasi Gratis
             </a>
           </div>

@@ -95,7 +95,7 @@ export default function PackageDetailPage() {
   // Handler untuk hubungi admin via WhatsApp
   const handleContactAdmin = () => {
     const message = `Halo Admin, saya tertarik dengan paket *${packageData.title}* (${packageData.country.name}) untuk *${personCount} orang*. Mohon info harga spesialnya.`;
-    const whatsappUrl = `https://wa.me/6285925000659?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/6287777747979?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
